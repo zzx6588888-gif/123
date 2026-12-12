@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<title>判断推理 · 混合刷题</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#172536;--muted:#68778a;--line:#e4e9ef;--navy:#14243a;--blue:#2864d7;--blue-soft:#edf3ff;--green:#18794e;--green-bg:#e9f7ef;--red:#b42318;--red-bg:#fff0ee;--gold:#946200;--gold-bg:#fff7df;--shadow:0 12px 34px rgba(18,38,63,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 42px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.local{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;background:#1a9a61;border-radius:50%;display:inline-block}
+.hero{background:linear-gradient(135deg,#14243a,#203e61);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(25px,5vw,34px);line-height:1.2;margin:0 0 10px}
+.hero p{margin:0;color:#d7e2ef;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:12px}
+.stat strong{display:block;font-size:23px;line-height:1.2}
+.stat span{font-size:12px;color:#d7e2ef}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:18px;margin:0 0 12px}
+.note{font-size:13px;color:var(--muted);margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;min-height:46px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.secondary{background:#edf1f6;color:#24364a}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:12px;color:var(--muted)}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.progress{height:8px;border-radius:99px;background:#e9edf2;overflow:hidden}
+.progress>div{height:100%;background:var(--blue);border-radius:99px;transition:width .2s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}
+.qnum{font-size:13px;color:var(--muted);font-weight:700}
+.qtype{font-size:12px;color:var(--blue);background:var(--blue-soft);padding:4px 9px;border-radius:99px}
+.question{font-size:17px;font-weight:650;line-height:1.75;white-space:pre-line;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);line-height:1.55}
+.option:active{transform:scale(.997)}
+.option .letter{flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#f0f3f7;color:#526174;display:grid;place-items:center;font-size:13px;font-weight:800}
+.option.selected{border-color:var(--blue);background:var(--blue-soft)}
+.option.selected .letter{background:var(--blue);color:#fff}
+.option.correct{border-color:#3aa875;background:var(--green-bg)}
+.option.correct .letter{background:var(--green);color:#fff}
+.option.wrong{border-color:#df6257;background:var(--red-bg)}
+.option.wrong .letter{background:var(--red);color:#fff}
+.feedback{margin-top:16px;border-radius:14px;padding:15px 16px;background:#f5f7fa;border:1px solid var(--line)}
+.feedback.good{background:var(--green-bg);border-color:#c9ead7}
+.feedback.bad{background:var(--red-bg);border-color:#f3d0cb}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback p{margin:5px 0;font-size:14px}
+.qsource{font-size:12px;color:var(--muted);margin-top:10px}
+.bottomrow{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}
+.hidden{display:none!important}
+.score{font-size:44px;font-weight:800;line-height:1.1;color:var(--navy)}
+.score small{font-size:15px;color:var(--muted);font-weight:600}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.breakitem{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfcfd}
+.breakitem strong{display:block;font-size:20px}
+.breakitem span{font-size:12px;color:var(--muted)}
+.review{border-top:1px solid var(--line);padding:13px 0}
+.review:last-child{border-bottom:1px solid var(--line)}
+.review h3{font-size:14px;margin:0 0 5px}
+.review p{font-size:13px;color:var(--muted);margin:3px 0}
+.review .right{color:var(--green);font-weight:700}
+.footer{padding:18px 4px 0;text-align:center;font-size:12px;color:var(--muted)}
+.fileinput{display:none}
+.wechat-hint{display:none;margin:0 0 12px;padding:11px 13px;border:1px solid #ead8a8;border-radius:12px;background:#fff8e8;color:#654b16;font-size:13px;line-height:1.55}
+@media(max-width:560px){
+ .wrap{padding:12px 11px 30px}
+ .hero{padding:22px 18px;border-radius:17px}
+ .panel{padding:17px;border-radius:16px}
+ .stats{gap:7px}
+ .stat{padding:10px 8px}
+ .stat strong{font-size:20px}
+ .stat span{font-size:11px}
+ .question{font-size:16px}
+ .option{padding:12px 11px;font-size:14px}
+ .bottomrow{align-items:stretch}
+ .bottomrow .btn{flex:1;padding:11px 8px}
+ .breakdown{gap:7px}
+ .breakitem{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="wechat-hint" id="wechatHint">如果在微信文件预览里按钮无法响应：请点右上角「…」→「在浏览器打开」，再开始刷题。</div>
+  <div class="top">
+    <div class="brand">判断推理 · DAILY PRACTICE</div>
+    <div class="local"><span class="dot"></span>离线可用 · 自动保存</div>
+  </div>
+  <section class="hero">
+    <h1>混合刷题</h1>
+    <p>每组 30 题 · 三类题型随机穿插 · 做完自动判分</p>
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>类比推理</span></div>
+      <div class="stat"><strong>10</strong><span>削弱论证</span></div>
+      <div class="stat"><strong>10</strong><span>定义判断</span></div>
+    </div>
+  </section>
+
+  <section id="home" class="panel">
+    <h2>开始练习</h2>
+    <p class="note">题目根据你上传的《2027判断推理专项提升夸夸刷》整理。每次组卷都会重新打乱题目顺序，并尽量避免相同题型连续出现。</p>
+    <p class="note">答题后显示正确答案、题型和简要解析。退出或刷新页面后，会保留本机浏览器中的答题进度。</p>
+    <div id="resumeNote" class="note hidden"></div>
+    <div class="actions">
+      <button id="startBtn" class="btn primary">开始随机测试</button>
+      <button id="resumeBtn" class="btn secondary hidden">继续上次</button>
+      <button id="exportBtn" class="btn ghost">导出进度</button>
+      <button id="importBtn" class="btn ghost">导入进度</button>
+      <input id="importFile" class="fileinput" type="file" accept=".json,application/json">
+    </div>
+    <p class="small">说明：进度默认保存在当前设备、当前浏览器；如需在手机和电脑之间转移，可导出后在另一台设备导入。</p>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="progress-head">
+      <div class="qnum" id="progressText">第 1 / 30 题</div>
+      <div class="qnum" id="answeredText">已完成 0 题</div>
+    </div>
+    <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+    <div class="qmeta">
+      <div class="qnum" id="qLabel">题目</div>
+      <div class="qtype hidden" id="typeBadge"></div>
+    </div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="bottomrow">
+      <button id="prevBtn" class="btn ghost">上一题</button>
+      <button id="submitBtn" class="btn primary" disabled>提交答案</button>
+      <button id="nextBtn" class="btn primary hidden">下一题</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <h2>本组测试完成</h2>
+    <div class="score" id="scoreText">0 <small>/ 30</small></div>
+    <p class="note" id="scoreRemark"></p>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="actions">
+      <button id="againBtn" class="btn primary">再来一组 · 重新随机</button>
+      <button id="homeBtn" class="btn secondary">返回首页</button>
+      <button id="exportWrongBtn" class="btn ghost">导出本组错题</button>
+    </div>
+    <h2 style="margin-top:24px">错题回顾</h2>
+    <div id="wrongList"></div>
+    <p id="allCorrect" class="note hidden">本组全部答对。可以重新组卷继续练习。</p>
+  </section>
+
+  <div class="footer">题目来源：2027判断推理专项提升夸夸刷 · 本地单文件版</div>
+</div>
+
+<script>
+const BANK = [{"id": "w1", "type": "weak", "label": "削弱 01 · 2019 广东选调", "source": "专项刷题五·削弱型（因果型），教材第52页", "prompt": "一项针对老年人的跟踪调查发现，存在牙齿缺失、牙龈萎缩等口腔问题的被调查者，体弱多病的几率明显高于其他被调查者。因此，糟糕的口腔健康问题是令老年人身体格外虚弱的重要原因之一。\n\n以下选项中最能削弱上述论断的是：", "options": ["身体虚弱容易诱发口腔健康问题", "此研究的跟踪调查时间仅有3年", "一些口腔状况糟糕的老人身体并不虚弱", "该调查的研究对象未包含青少年及中年人"], "answer": "A", "explanation": "A 提出相反的因果方向：可能是身体虚弱导致口腔健康变差，而不是口腔问题导致身体虚弱，削弱了原论证的因果判断。"}, {"id": "w2", "type": "weak", "label": "削弱 02 · 2020 北京事业单位", "source": "专项刷题五·削弱型（因果型），教材第52—53页", "prompt": "某体育教师在收集学生体质状况资料时发现，相比那些不打篮球的学生，经常打篮球的学生心肺功能较佳，身体普遍更加健康。因此，该教师断定，篮球运动能锻炼身体、增强身体健康。\n\n以下哪项如果为真，最能削弱上述论断？", "options": ["学生打篮球仅仅是出于兴趣爱好，不是为了锻炼身体", "身体不太好的学生一般不参加激烈的篮球运动", "篮球运动有一定的危险性，容易使人受伤", "研究表明，长跑比篮球运动更能达到锻炼身体的目的"], "answer": "B", "explanation": "B 指出存在样本选择偏差：身体状况较差的学生本来就较少参加篮球运动，因此不能据此认定篮球运动使身体更健康。"}, {"id": "w3", "type": "weak", "label": "削弱 03 · 2022 广东", "source": "专项刷题五·削弱型（因果型），教材第53页", "prompt": "某教师收集了本班学生的语文学习兴趣、每天的学习时长等信息，结合期末考试语文成绩分析后发现，与每天语文学习时长不足2小时的学生相比，学习超过2小时的学生学习兴趣普遍更高，其语文期末考试平均分也更高。该教师由此得出结论：增加语文学习时长能够有效提高学习兴趣，进而提高语文成绩。\n\n以下选项若为真，最能质疑上述结论的是：", "options": ["该班级期末考试语文成绩最好的学生每天学习语文1小时左右", "该班级的语文期末考试平均分高于其他班级", "语文学习兴趣高的学生拥有更好的学习习惯", "只有语文学习兴趣高的学生才乐于花更长时间学习语文"], "answer": "D", "explanation": "D 表明因果方向可能相反：是学习兴趣高促使学生投入更长时间，而不是学习时间增加带来兴趣提升。"}, {"id": "w4", "type": "weak", "label": "削弱 04 · 2024 湖北选调", "source": "专项刷题五·削弱型（因果型），教材第53页", "prompt": "研究人员召集51名年轻、健康的参与者在实验室内进行轻度体育活动，室内温度每5分钟上升一次。研究人员利用参与者舌下胶囊内的传感器监测每个人内部器官的温度，并测量参与者的心率。随着室内温度升高，参与者的心率增加，且在实验结束时仍在上升，这表明心血管紧张。心血管紧张总是在参与者的内部器官温度开始上升前约20分钟出现。研究人员认为，在温度升高时，心血管紧张会导致内部器官温度上升。\n\n以下哪项如果为真，最能反驳研究人员的观点？", "options": ["心血管紧张必然会引起内部器官温度的上升", "心血管紧张和内部器官温度上升的关系有待检验", "心血管紧张和内部器官温度上升的机制并不相同", "温度升高先导致心血管紧张和内部器官温度上升"], "answer": "D", "explanation": "D 提出共同原因：环境温度升高可能同时引起心血管紧张和内部器官温度上升，不能据此认定前者导致后者。"}, {"id": "w5", "type": "weak", "label": "削弱 05 · 2025 全国事业单位联考", "source": "专项刷题五·削弱型（因果型），教材第54页", "prompt": "一项最新统计发现，经常失眠的人比不经常失眠的人患偏头痛的更多。据此，研究者得出结论：失眠会使人患偏头痛的概率增加。\n\n以下哪项如果为真，最能质疑上述结论？", "options": ["长时间熬夜看手机易导致失眠", "许多经常失眠的人没有偏头痛", "有些偏头痛患者平日情绪不稳定", "失眠和偏头痛都仅由压力大引起"], "answer": "D", "explanation": "D 指出压力可能是失眠和偏头痛的共同原因，二者相关并不代表失眠导致偏头痛。"}, {"id": "w6", "type": "weak", "label": "削弱 06 · 2022 全国事业单位联考", "source": "专项刷题五·削弱型（因果型），教材第54页", "prompt": "一项近期研究发现，接触大自然经历多的人群，尤其是这些经历发生在孩童时期时，更愿意保护环境。因此，有人认为：儿童对自然的体验和经历是他们将来萌生自然保护意识的原因。\n\n以下哪项如果为真，最能削弱上述观点？", "options": ["许多户外活动较多的儿童表示自己非常害怕蛇、蝙蝠、鳄鱼等动物", "那些成年后参与自然保护的群体中，许多人儿时并没有经常亲近自然", "经常引导孩子们观看动植物保护的影片，更有助于提升他们的环境保护意识", "那些生长在乡村且经常接触自然的孩子，更喜欢当地动物而非所有动物"], "answer": "B", "explanation": "B 提供反例：一些成年后积极参与自然保护的人，童年并没有经常亲近自然，削弱了“童年自然体验是必要原因”的判断。"}, {"id": "w7", "type": "weak", "label": "削弱 07 · 2025 浙江", "source": "专项刷题五·削弱型（因果型），教材第54页", "prompt": "某研究发现，连续8周每天服用450—900毫克茶氨酸后，被试的睡眠满意度显著提高。某厂商因此推出一款含有茶氨酸的饮料，并以该研究为主要内容拍摄广告，声称这款饮料有助于缓解失眠、促进睡眠。\n\n以下哪项如果为真，最能质疑该厂商的说法？", "options": ["该饮料茶氨酸含量较低，要达到450毫克的实验剂量，一天需要饮用4—5瓶", "茶氨酸可通过影响大脑中的神经传导物质来减缓神经冲动，帮助缓解紧张情绪", "茶氨酸易溶于水，能够减轻咖啡因引起的苦涩味并增强鲜味和甜味，使饮料味道更好", "参与该研究的被试均患有症状为持续紧张不安的广泛焦虑症，且实验期间服用了抗抑郁药物"], "answer": "D", "explanation": "D 指出研究对象存在特殊情况（广泛焦虑症且服用抗抑郁药），研究结论不能直接推广到普通消费者和该饮料的实际效果。"}, {"id": "w8", "type": "weak", "label": "削弱 08 · 2022 事业单位联考", "source": "专项刷题五·削弱型（因果型），教材第55页", "prompt": "研究者让上百只蚊子待在温度、湿度不同的笼子里，让它们能或不能接触到水和花蜜（蚊子的首选糖源），之后检测其叮咬“宿主”的频率。这里的“宿主”是一块温暖的蜡质塑料薄膜，上面涂有人造汗液，里面填充鸡血。结果发现，多达30%没水喝的蚊子都吸食过“宿主”血液，而喝饱水的蚊子仅有5%吸食血液。因此研究者认为：口渴的蚊子更爱吸血。\n\n以下哪项如果为真，最能削弱上述论证？", "options": ["与喝饱水的蚊子相比，口渴的蚊子在叮咬宿主后将释放更多毒素", "与低温度笼子相比，高温度笼子里的蚊子叮咬“宿主”的频率更高", "一些蚊子会在水上产卵，这类蚊子处于缺水环境时会通过吸血来繁殖", "只有雌蚊子会叮人，试验中缺水组多为雌蚊子，饱水组则以雄蚊子为主"], "answer": "D", "explanation": "D 指出两组蚊子的性别构成不同，而只有雌蚊子会叮人，组间差异可能由样本构成造成。"}, {"id": "w9", "type": "weak", "label": "削弱 09 · 2024 联考", "source": "专项刷题五·削弱型（因果型），教材第55页", "prompt": "心理学家曾做过一个实验，将被试者分为两组，给他们看同一张交通事故照片，并询问有关车速的问题。对第一组问“你认为是以多快的速度相撞的”，对第二组问“你认为是以多快的速度猛烈撞击到一起的”。后一种表达会让人想到撞击非常猛烈。一周后，再询问被试者“汽车的挡风玻璃是否撞碎了”（实际上并没有撞碎）。结果显示，回答“是”的人中，第二组的比例比第一组多两倍以上。心理学家由此得出结论：人类的记忆并不是固定的，而是根据之后获取的信息而变化。\n\n以下哪项如果为真，最能削弱心理学家的结论？", "options": ["第二组被试者的人数比第一组的多", "第二组被试者的记忆力本来就偏弱", "时隔一周再询问的合理性有待斟酌", "两组被试者在认知水平上没有差距"], "answer": "B", "explanation": "B 指出第二组被试者原本记忆力较弱，可能导致其回答差异，削弱了将差异归因于提问措辞的论证。"}, {"id": "w10", "type": "weak", "label": "削弱 10 · 2012 山东", "source": "专项刷题五·削弱型（因果型），教材第55—56页", "prompt": "某研究机构耗时9年，追踪调查6.3万名健康人士的饮食习惯，包括肉的消费量、肉类烹调方式以及肉类煮熟的程度等。研究小组按食用烤肉量的多少把研究对象分为5组。截至研究结束时，共有208人患上胰腺癌，他们大多集中在烤肉食用量最高的两组。因此，研究者得出结论：大量食用烤肉更容易患胰腺癌。\n\n以下哪项如果为真，最能削弱上述结论？", "options": ["研究表明，父母若有一人患胰腺癌，子女患该病的几率将提高30%", "研究显示，长期食用煮食肉类和长期食用烤肉的人群相比，患胰腺癌的比例相当", "调查数据表明，大量食用烤肉的人有98%都喜欢一边喝啤酒一边吃烤肉，并且常常熬夜", "该研究中偏好半熟烤肉的人罹患胰腺癌的比例比偏好全熟烤肉的人高约60%"], "answer": "C", "explanation": "C 提出可能的混杂因素：大量吃烤肉的人往往同时喝啤酒、熬夜，无法排除这些因素导致患病风险上升。"}, {"id": "d1", "type": "definition", "label": "定义 01 · 2023 北京", "source": "专项刷题八·定义判断，教材第85页", "prompt": "儿童经济，常指以3—14岁孩子为需求主体，围绕包括儿童用品、儿童玩具、亲子娱乐、亲子服务、亲子教育、亲子医疗等在内的儿童整体消费需求的经济活动。\n\n根据上述定义，以下属于儿童经济的是：", "options": ["小林开了一家创意DIY亲子小店，孩子可以在父母的陪伴下完成剪纸泥塑、手工花束的设计及制作", "小金开了一家婴儿游泳馆，提供婴儿游泳、抚触等服务，很多妈妈带孩子来游泳", "小曹在培训机构集中的某大厦开了一家咖啡馆，带孩子来上课的父母是主要客源", "小美开了一家摄影室，专门做孕妇摄影，为妈妈和未出世的宝宝留下特殊的亲子照"], "answer": "A", "explanation": "A 的服务对象是3—14岁儿童，消费活动围绕亲子手工体验展开，符合定义。B 的主体是婴儿，不符合年龄范围。"}, {"id": "d2", "type": "definition", "label": "定义 02 · 2026 国考", "source": "专项刷题八·定义判断，教材第85—86页", "prompt": "在制品控制是企业生产控制的基础工作，是企业对生产运作过程中各工序原材料、半成品等按照位置、数量、质量及车间之间的物料转运等进行的控制。\n\n根据上述定义，下列没有直接体现在制品控制的是：", "options": ["服装厂梳理了运动裤制作流程并制定规范，确保衣料在不同流水线上流转有序", "食品厂设立质检员，定时对各个工序的食材抽样进行微生物检测，剔除不良品", "制药厂规定员工进入洁净区后，每两小时洗手一次，避免药品生产环境被污染", "家具厂对板材进行定期盘点，并合理摆放，确保板材库存合理且满足生产需要"], "answer": "C", "explanation": "C 管理的是员工个人卫生和生产环境，不是对工序中原材料、半成品的位置、数量、质量或转运进行控制。"}, {"id": "d3", "type": "definition", "label": "定义 03 · 2026 浙江", "source": "专项刷题八·定义判断，教材第86页", "prompt": "求同求异并用法是探求现象间因果联系的一种方法，是指在被研究现象出现的若干正面场合中，都有一个相同的先行情况出现；而在被研究现象不出现的若干反面场合中，该先行情况都不出现，则该先行情况就是被研究现象的原因。\n\n根据上述定义，下列体现求同求异并用法的是：", "options": ["世界杯期间，小明第一晚边看边喝浓茶，失眠了；第二晚边看边喝咖啡，失眠了；第三晚边看边吸烟，失眠了。可见吸烟、喝咖啡和喝浓茶是失眠的原因", "体质相同的双胞胎兄弟在饭店用餐，一个吃了冰激凌后出现腹痛，另一个没吃冰激凌未出现腹痛，两人吃的其他食物完全相同。可见吃冰激凌是腹痛的原因", "电脑维修店接待了几位因电脑中毒前来维修的顾客，他们的电脑品牌、型号各有不同，但在中毒前都运行了同一个软件。可见该软件可能存在木马程序", "失足青年的家庭一般都不稳定，有的父母离异，有的父母对孩子关心帮助不够；而没有失足的青年家庭较为稳定，父母经常关心和帮助他们。可见家庭不稳定是青年失足的重要原因"], "answer": "D", "explanation": "D 同时比较了出现失足与未出现失足的两类场合：前者家庭多不稳定，后者家庭较稳定，符合正反场合求同求异并用的结构。"}, {"id": "d4", "type": "definition", "label": "定义 04 · 2024 江苏", "source": "专项刷题八·定义判断，教材第86页", "prompt": "迭代学习是指学习者通过不间断的目标训练，更好地理解学习内容，不断提升技能、完善自身能力的学习方式。\n\n下列不属于迭代学习的是：", "options": ["小江在专业技能大赛的实操环节丢了很多分。他不断强化训练，再次参赛就获得了二等奖。又经过一年训练，综合技能有了显著提高，自己也十分自信", "学习者要熟练掌握数学运算需经历数年大致相同的过程：先是加减法，之后是乘除法，接下来是混合运算，逐渐进入更高阶的运算", "丁教授经常深入社区举办科普讲座，最初因为专业性过强，听众很少；后来引入市民关注的鲜活案例，听众越来越多；最近又融入了不少优秀传统文化元素，感染力越来越强", "多家公司推出了各自的自然语言处理模型，有的只能与人进行简单对话，有的能在收到指令后几秒钟内交出一份质量不错的作业，有些已经能够针对各种问题给出比较专业的建议"], "answer": "D", "explanation": "D 只是不同公司、不同模型能力水平的并列比较，并非同一学习者通过持续训练逐步改进的过程。"}, {"id": "d5", "type": "definition", "label": "定义 05 · 2026 事业单位", "source": "专项刷题八·定义判断，教材第87页", "prompt": "心理护理是指在护理过程中，护士发现影响患者治疗及康复的心理问题后，运用心理学理论作指导，通过自身的语言、态度和行为，或通过改善环境（包括人文环境及物理环境）去影响或调整患者的心理状态和行为，进而帮助患者康复的护理方法。\n\n根据上述定义，下列没有体现心理护理的是：", "options": ["护士协助医生让青少年患者进行心理量表测试，进而评估患者心理问题的类型", "护士发现患儿害怕用药后，在更换伤口敷料时动作轻柔、耐心细致，使患儿不再抵触换药", "护士建议家属及时安抚患者的消极情绪并多加陪伴，以增强患者战胜疾病的信心", "针对患者手术前的紧张情绪，护士教会患者放松技巧，帮助患者正确对待手术"], "answer": "A", "explanation": "A 主要是进行心理问题测评，没有通过语言、态度、行为或环境去调整患者心理状态；其余选项都包含心理干预。"}, {"id": "d6", "type": "definition", "label": "定义 06 · 2024 四川", "source": "专项刷题八·定义判断，教材第87页", "prompt": "除法报价策略是一种价格分解术，以商品的数量或使用时间等概念为除数，以商品价格为被除数，得出一种数字很小的价格，使买主对本来不低的价格产生一种便宜、低廉的感觉。\n\n根据上述定义，下列不属于除法报价策略的是：", "options": ["某款笔记本电脑原价5268元，若分12期付款，每月只需439元即可", "成人游泳班每节课仅需100元，10节课程结束后就可以学会蛙泳和仰泳", "某款电动汽车售价40万元，高于同类产品，但车主每月可抵扣200元用电费用", "一份液化气保险每年保费365元，相当于每天只交1元，如遇事故最高获得1万元理赔"], "answer": "C", "explanation": "C 没有把商品总价按数量或使用时间拆分成较小的单价，而是强调购车后的用电抵扣，不符合定义。"}, {"id": "d7", "type": "definition", "label": "定义 07 · 2024 事业单位", "source": "专项刷题八·定义判断，教材第87页", "prompt": "需求价格弹性是指某种商品的需求量对其价格变化所做出的反应程度，可以表示为需求量变动的百分比与其价格变动的百分比之比。\n\n根据上述定义，下列体现了需求价格弹性的是：", "options": ["生产技术的进步使商品供给量大幅增加，引发价格下降", "猪肉价格大幅下降引发牛肉销量大幅下降", "原材料价格上涨引发某商品价格攀升，从而导致该商品滞销", "消费者收入水平的提升，引发中高端商品销量大幅增加"], "answer": "C", "explanation": "C 中商品价格上升后，该商品需求量（销量）下降，体现了需求量对价格变化的反应。"}, {"id": "d8", "type": "definition", "label": "定义 08 · 2020 联考", "source": "专项刷题八·定义判断，教材第88页", "prompt": "疼痛共情的偏好性，是指个体对他人疼痛的感知、判断和情绪反应，总是由于个体与他人之间的亲疏远近关系或情感认同程度不同而不同。\n\n根据上述定义，下列没有体现疼痛共情的偏好性的是：", "options": ["小李在看歌剧《白毛女》时跳上戏台拉住喜儿，不让黄世仁抢走", "小张看到外来游客不幸溺水而亡，从此再也不敢去那条河里游泳", "小明看到《西游记》里的白骨精被孙悟空打死，高兴得跳了起来", "小红听奶奶回忆自己在旧社会的苦日子时，禁不住潸然泪下"], "answer": "B", "explanation": "B 是由溺水事件产生对自身安全的担忧，并非因与受害者的亲疏关系或情感认同不同而产生的疼痛共情。"}, {"id": "d9", "type": "definition", "label": "定义 09 · 2024 江苏", "source": "专项刷题八·定义判断，教材第88页", "prompt": "代际责任是指在不超出自身能力的前提下，相邻两代人的一方向另一方主动提供经济帮扶、生活照顾、健康保障、精神抚慰等各种支持的行为。\n\n根据上述定义，下列不属于代际责任的是：", "options": ["苏女士把父母接到身边后，带着父母熟悉小区健身器材，到社区老年活动中心打牌下棋，在公园找人聊天，帮他们重新找到生活圈子", "于先生和妻子一直在城里忙于打拼，女儿正在读小学。每到寒暑假，邵先生的父母都会专程赶到城里，把孙女接回农村老家玩上整个假期", "罗奶奶每到周末就去附近公园的相亲角浏览展板上的照片、简历，觉得合适的就记下基本情况、电话号码，想为快三十岁的孙女物色对象，虽然孙女根本不着急", "毛先生喜欢第一时间把遇到的趣事分享到家族微信群，却很少得到回应，一气之下退了群。后来，儿子又把他请回，还邀约了几位有同样爱好的长辈，群里逐渐热闹起来"], "answer": "C", "explanation": "C 中奶奶单方面替孙女安排相亲，且孙女并无此需求，不属于定义所说的实际提供经济、生活、健康或精神支持。"}, {"id": "d10", "type": "definition", "label": "定义 10 · 2024 事业单位联考", "source": "专项刷题八·定义判断，教材第88—89页", "prompt": "物理治疗指的是康复治疗的个体使用包括声、光、冷、热、电、力（运动和压力）等物理因子进行治疗，针对治疗个体局部或全身性的功能障碍或病变，采用非侵入性、非药物性的治疗来恢复其身体原有的生理功能。\n\n根据上述定义，下列不属于物理治疗的是：", "options": ["将冰袋敷在患者扭伤部位，用来减轻局部肿胀", "在室内长时间用眼后到户外活动，以预防近视", "使用牵引技术帮助下肢骨折患者进行临时制动", "采用红外光照射疗法缓解患者颈部的肌肉疼痛"], "answer": "B", "explanation": "B 是预防近视的日常活动，不是针对已有功能障碍或病变实施的康复治疗。"}, {"id": "a1", "type": "analogy", "label": "类比 01 · 2025 国考", "source": "专项刷题十·类比推理，教材第109页", "prompt": "收集罪证：提取指纹：透明胶", "options": ["温度不当：叶子发黄：营养液", "逃生自救：敲碎车窗：安全锤", "道路施工：设置防护：混凝土", "冷风侵入：肩周疼痛：艾草贴"], "answer": "B", "explanation": "题干体现目的、行为和工具之间的关系：为收集罪证而提取指纹，使用透明胶；B 同样是为逃生自救而敲碎车窗，使用安全锤。"}, {"id": "a2", "type": "analogy", "label": "类比 02 · 2022 联考", "source": "专项刷题十·类比推理，教材第109页", "prompt": "帛书：简牍", "options": ["日晷：秒表", "熊猫：银杏", "青铜：礼器", "牛车：轿子"], "answer": "D", "explanation": "帛书和简牍都是古代书写载体；牛车和轿子都是古代交通工具，二者均为同一历史背景下功能相近的事物。"}, {"id": "a3", "type": "analogy", "label": "类比 03 · 2021 浙江事业单位", "source": "专项刷题十·类比推理，教材第109页", "prompt": "金属盒：电磁波", "options": ["凉亭：烈日", "关税：贸易", "哑铃：肌肉", "教科书：章节"], "answer": "A", "explanation": "金属盒可以屏蔽电磁波；凉亭可以遮挡烈日，二者均体现对外界因素的遮挡或屏蔽作用。"}, {"id": "a4", "type": "analogy", "label": "类比 04 · 2025 浙江", "source": "专项刷题十·类比推理，教材第109页", "prompt": "锂电池：芯片：充电宝", "options": ["马车：蒸汽机：机车", "炒锅：铁铲：炊具", "无纺布：皮筋：口罩", "应用软件：屏幕：手机"], "answer": "C", "explanation": "锂电池和芯片都是充电宝的组成部分；无纺布和皮筋都是口罩的组成部分。"}, {"id": "a5", "type": "analogy", "label": "类比 05 · 联考", "source": "专项刷题十·类比推理，教材第110页", "prompt": "建筑：房子：房间", "options": ["汽车：越野车：车窗", "电器：电视机：屏幕", "医院：私立医院：医生", "餐具：盘子：筷子"], "answer": "B", "explanation": "房子属于建筑，房间是房子的组成部分；电视机属于电器，屏幕是电视机的组成部分。"}, {"id": "a6", "type": "analogy", "label": "类比 06 · 2026 四川", "source": "专项刷题十·类比推理，教材第110页", "prompt": "纸币：纸张：货币", "options": ["木椅：木材：椅子", "电扇：电器：扇子", "陶瓷：陶土：白瓷", "面食：面粉：美食"], "answer": "A", "explanation": "纸币由纸张制成，且属于货币；木椅由木材制成，且属于椅子。"}, {"id": "a7", "type": "analogy", "label": "类比 07 · 2024 联考", "source": "专项刷题十·类比推理，教材第110页", "prompt": "山西：陈醋：粮食", "options": ["甘肃：秦艽：植物", "河南：汝瓷：瓷土", "四川：蜀绣：丝绸", "陕西：剪纸：纸张"], "answer": "B", "explanation": "题干为地域、地方产品及其主要原料的关系；河南、汝瓷、瓷土对应相同。"}, {"id": "a8", "type": "analogy", "label": "类比 08 · 2025 北京", "source": "专项刷题十·类比推理，教材第110页", "prompt": "安塞腰鼓：翼城花鼓", "options": ["宾阳炮龙节：瑶族盘王节", "节日祭典：清明祭祖", "武夷茶：扬州漆", "宜兴紫砂：龙泉青瓷"], "answer": "D", "explanation": "安塞腰鼓与翼城花鼓均为具有地域特色的民间艺术形式；宜兴紫砂与龙泉青瓷均为具有地域特色的传统工艺品。"}, {"id": "a9", "type": "analogy", "label": "类比 09 · 2023 国考", "source": "专项刷题十·类比推理，教材第110页", "prompt": "铜镜：化妆镜", "options": ["门帘：纱帘", "木碗：汤碗", "金簪：发簪", "瓷瓶：古瓶"], "answer": "B", "explanation": "铜镜按材质命名，化妆镜按用途命名；木碗按材质命名，汤碗按用途命名，分类角度对应。"}, {"id": "a10", "type": "analogy", "label": "类比 10 · 2023 事业单位联考", "source": "专项刷题十·类比推理，教材第110页", "prompt": "蝴蝶结：荷花灯", "options": ["百花潭：护城河", "啄木鸟：胖头鱼", "珊瑚礁：琉璃瓦", "彩虹桥：猫眼石"], "answer": "D", "explanation": "两者均借助外形特征命名：蝴蝶结形似蝴蝶，荷花灯形似荷花；彩虹桥形似彩虹，猫眼石具有猫眼般的视觉特征。"}];
+const STORAGE_KEY = "reasoning_mixed_quiz_v1";
+let volatileSession = null;
+function readStored(){try{return localStorage.getItem(STORAGE_KEY)}catch(e){return volatileSession}}
+function writeStored(value){volatileSession=value;try{localStorage.setItem(STORAGE_KEY,value)}catch(e){/* 存储受限时保留本次页面会话，避免按钮失效 */}}
+const LETTERS = ["A","B","C","D"];
+const TYPE_NAMES = {weak:"削弱论证", definition:"定义判断", analogy:"类比推理"};
+let session = null;
+let selected = null;
+
+function $(id){ return document.getElementById(id); }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function makeMixedOrder(){
+  const groups = {
+    weak: shuffle(BANK.filter(q=>q.type==="weak")),
+    definition: shuffle(BANK.filter(q=>q.type==="definition")),
+    analogy: shuffle(BANK.filter(q=>q.type==="analogy"))
+  };
+  const order=[];
+  let last=null;
+  for(let i=0;i<10;i++){
+    let round=shuffle(["weak","definition","analogy"]);
+    if(round[0]===last){ [round[0],round[1]]=[round[1],round[0]]; }
+    for(const type of round){
+      order.push(groups[type][i].id);
+      last=type;
+    }
+  }
+  return order;
+}
+function save(){
+  if(session){
+    session.selected=selected;
+    writeStored(JSON.stringify(session));
+  }
+  updateHome();
+}
+function load(){
+  try{
+    const raw=readStored();
+    if(!raw) return null;
+    const s=JSON.parse(raw);
+    if(!Array.isArray(s.ids) || s.ids.length!==30 || !s.answers || !s.submitted) return null;
+    if(!s.ids.every(id=>BANK.some(q=>q.id===id))) return null;
+    return s;
+  }catch(e){return null;}
+}
+function startNew(){
+  session={ids:makeMixedOrder(),index:0,answers:{},submitted:{},selected:null,createdAt:Date.now()};
+  selected=null;
+  save();
+  showQuiz();
+}
+function updateHome(){
+  const s=load();
+  const unfinished=s && s.index<30;
+  $("resumeBtn").classList.toggle("hidden",!unfinished);
+  $("resumeNote").classList.toggle("hidden",!unfinished);
+  if(unfinished){
+    const done=Object.keys(s.submitted).filter(k=>s.submitted[k]).length;
+    $("resumeNote").textContent=`上次练习已完成 ${done}/30 题，可继续作答。`;
+  }
+}
+function showHome(){
+  $("home").classList.remove("hidden");
+  $("quiz").classList.add("hidden");
+  $("result").classList.add("hidden");
+  updateHome();
+}
+function showQuiz(){
+  $("home").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  renderQuestion();
+}
+function resume(){
+  session=load();
+  if(!session) return startNew();
+  selected=session.selected || null;
+  if(session.index>=30) return showResult();
+  showQuiz();
+}
+function currentQuestion(){
+  return BANK.find(q=>q.id===session.ids[session.index]);
+}
+function renderQuestion(){
+  if(!session || session.index>=30) return showResult();
+  const q=currentQuestion();
+  const revealed=!!session.submitted[q.id];
+  selected=revealed ? session.answers[q.id] : (session.selected || null);
+  const done=Object.keys(session.submitted).filter(k=>session.submitted[k]).length;
+  $("progressText").textContent=`第 ${session.index+1} / 30 题`;
+  $("answeredText").textContent=`已完成 ${done} 题`;
+  $("progressBar").style.width=`${done/30*100}%`;
+  $("qLabel").textContent=q.label;
+  $("questionText").textContent=q.prompt;
+  $("typeBadge").textContent=TYPE_NAMES[q.type];
+  $("typeBadge").classList.toggle("hidden",!revealed);
+  const box=$("options"); box.innerHTML="";
+  q.options.forEach((opt,i)=>{
+    const letter=LETTERS[i];
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="option";
+    if(selected===letter) b.classList.add("selected");
+    if(revealed && letter===q.answer) b.classList.add("correct");
+    if(revealed && selected===letter && selected!==q.answer) b.classList.add("wrong");
+    b.disabled=revealed;
+    b.innerHTML=`<span class="letter">${letter}</span><span></span>`;
+    b.querySelector("span:last-child").textContent=opt;
+    b.addEventListener("click",()=>{
+      if(session.submitted[q.id]) return;
+      selected=letter;
+      session.selected=letter;
+      save();
+      renderQuestion();
+    });
+    box.appendChild(b);
+  });
+  const feedback=$("feedback");
+  feedback.classList.toggle("hidden",!revealed);
+  feedback.classList.remove("good","bad");
+  if(revealed){
+    const good=selected===q.answer;
+    feedback.classList.add(good?"good":"bad");
+    feedback.innerHTML="";
+    const strong=document.createElement("strong");
+    strong.textContent=good?"回答正确":"回答错误";
+    const p1=document.createElement("p");
+    p1.textContent=`正确答案：${q.answer}`;
+    const p2=document.createElement("p");
+    p2.textContent=q.explanation;
+    const src=document.createElement("div");
+    src.className="qsource";
+    src.textContent=`题型：${TYPE_NAMES[q.type]} ｜ 来源：${q.source}`;
+    feedback.append(strong,p1,p2,src);
+  }
+  $("submitBtn").classList.toggle("hidden",revealed);
+  $("submitBtn").disabled=!selected;
+  $("nextBtn").classList.toggle("hidden",!revealed);
+  $("nextBtn").textContent=session.index===29?"查看测试结果":"下一题";
+  $("prevBtn").disabled=session.index===0;
+}
+function submitAnswer(){
+  const q=currentQuestion();
+  if(!selected || session.submitted[q.id]) return;
+  session.answers[q.id]=selected;
+  session.submitted[q.id]=true;
+  session.selected=selected;
+  save();
+  renderQuestion();
+}
+function nextQuestion(){
+  if(session.index<29){
+    session.index++;
+    const q=currentQuestion();
+    selected=session.submitted[q.id] ? session.answers[q.id] : null;
+    session.selected=selected;
+    save();
+    renderQuestion();
+  }else{
+    session.index=30;
+    session.selected=null;
+    save();
+    showResult();
+  }
+}
+function previousQuestion(){
+  if(session.index<=0) return;
+  session.index--;
+  const q=currentQuestion();
+  selected=session.submitted[q.id] ? session.answers[q.id] : null;
+  session.selected=selected;
+  save();
+  renderQuestion();
+}
+function getScore(){
+  let correct=0;
+  const stats={weak:{right:0,total:0},definition:{right:0,total:0},analogy:{right:0,total:0}};
+  for(const id of session.ids){
+    const q=BANK.find(x=>x.id===id);
+    stats[q.type].total++;
+    if(session.answers[id]===q.answer){correct++;stats[q.type].right++;}
+  }
+  return {correct,stats};
+}
+function showResult(){
+  $("home").classList.add("hidden");
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  const {correct,stats}=getScore();
+  $("scoreText").innerHTML=`${correct} <small>/ 30</small>`;
+  const pct=Math.round(correct/30*100);
+  $("scoreRemark").textContent=pct>=90?"掌握情况较好，继续保持。":pct>=70?"整体掌握尚可，建议重点复盘错题。":pct>=60?"基础已经建立，优先分析错题对应的判断依据。":"建议放慢速度，先弄清题干条件和选项之间的关系。";
+  $("breakdown").innerHTML="";
+  [["analogy","类比推理"],["weak","削弱论证"],["definition","定义判断"]].forEach(([key,name])=>{
+    const d=document.createElement("div");d.className="breakitem";
+    const strong=document.createElement("strong");strong.textContent=`${stats[key].right}/${stats[key].total}`;
+    const span=document.createElement("span");span.textContent=name;
+    d.append(strong,span);$("breakdown").appendChild(d);
+  });
+  const wrong=$("wrongList");wrong.innerHTML="";
+  let wrongCount=0;
+  session.ids.forEach((id,idx)=>{
+    const q=BANK.find(x=>x.id===id);
+    const user=session.answers[id];
+    if(user===q.answer) return;
+    wrongCount++;
+    const item=document.createElement("div");item.className="review";
+    const h=document.createElement("h3");h.textContent=`第${idx+1}题 · ${TYPE_NAMES[q.type]} · 你的答案 ${user||"未答"} · 正确答案 ${q.answer}`;
+    const p=document.createElement("p");p.textContent=q.prompt.split("\n")[0];
+    const e=document.createElement("p");e.textContent=q.explanation;
+    item.append(h,p,e);wrong.appendChild(item);
+  });
+  $("allCorrect").classList.toggle("hidden",wrongCount!==0);
+  session.index=30;
+  session.selected=null;
+  writeStored(JSON.stringify(session));
+  updateHome();
+}
+function downloadJSON(data,filename){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportProgress(){
+  const s=load();
+  if(!s){alert("当前没有可导出的答题进度。");return;}
+  downloadJSON({app:"判断推理混合刷题",version:1,session:s},"判断推理刷题进度.json");
+}
+function exportWrong(){
+  if(!session) return;
+  const rows=[];
+  session.ids.forEach((id,idx)=>{
+    const q=BANK.find(x=>x.id===id);
+    if(session.answers[id]!==q.answer){
+      rows.push({序号:idx+1,题型:TYPE_NAMES[q.type],题目:q.prompt,选项:q.options.map((x,i)=>`${LETTERS[i]}. ${x}`),我的答案:session.answers[id]||"未答",正确答案:q.answer,解析:q.explanation,来源:q.source});
+    }
+  });
+  downloadJSON({app:"判断推理错题",wrong:rows},"判断推理本组错题.json");
+}
+function importProgress(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const obj=JSON.parse(reader.result);
+      const s=obj.session||obj;
+      if(!Array.isArray(s.ids)||s.ids.length!==30||!s.ids.every(id=>BANK.some(q=>q.id===id))||!s.answers||!s.submitted) throw new Error("格式不匹配");
+      session=s; selected=s.selected||null;
+      writeStored(JSON.stringify(session));
+      alert("进度导入成功。");
+      if(session.index>=30) showResult(); else showHome();
+    }catch(e){alert("导入失败：文件格式不正确或不是本刷题器导出的进度文件。");}
+  };
+  reader.readAsText(file);
+}
+$("startBtn").addEventListener("click",startNew);
+$("resumeBtn").addEventListener("click",resume);
+$("submitBtn").addEventListener("click",submitAnswer);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("prevBtn").addEventListener("click",previousQuestion);
+$("againBtn").addEventListener("click",startNew);
+$("homeBtn").addEventListener("click",showHome);
+$("exportBtn").addEventListener("click",exportProgress);
+$("exportWrongBtn").addEventListener("click",exportWrong);
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{if(e.target.files&&e.target.files[0]) importProgress(e.target.files[0]);e.target.value="";});
+if(/MicroMessenger/i.test(navigator.userAgent)){document.getElementById("wechatHint").style.display="block";}
+session=load();
+if(session && session.index>=30){session=null;}
+showHome();
+</script>
+</body>
+</html>
